@@ -24,6 +24,13 @@ It is a SwiftUI front end that wraps the
 inside the app bundle. **Nobody installs .NET**: the vendored binary is
 self-contained, and the whole app is a 16 MB download.
 
+> [!IMPORTANT]
+> **There are no prebuilt downloads, and there will not be.** Shipping a Mac
+> app other people can open requires a paid Apple Developer Program membership,
+> which this project does not have. Build it yourself — it takes one command
+> and works fine on the machine that built it. See
+> [Signing](#signing-or-why-there-is-no-download).
+
 ## Features
 
 - **Drag and drop** files or whole folders onto the window — folders are scanned recursively
@@ -46,16 +53,44 @@ cd ISO-to-PBP
 ./scripts/bundle.sh
 ```
 
-That produces `dist/ISO to PBP.app`. For a build you can hand to someone else:
-
-```bash
-SIGN_IDENTITY="Developer ID Application: …" ./scripts/bundle.sh
-```
+That produces `dist/ISO to PBP.app`, ad-hoc signed, and it will run on the
+machine that built it.
 
 Requires Xcode, for `codesign` and `xcstringstool`. It does **not** require the
 .NET SDK — `bundle.sh` downloads the prebuilt `osx-arm64` binary from the
 release pinned in [`PSXPACKAGER_VERSION`](PSXPACKAGER_VERSION) and checks its
 SHA-256.
+
+### Signing, or why there is no download
+
+Two separate Apple rules land on this project at once.
+
+**Signing is not optional here, even locally.** The vendored psxpackager binary
+ships unsigned, and on Apple Silicon the kernel kills unsigned arm64 binaries
+outright — exit 137, no output, no message. `bundle.sh` therefore ad-hoc signs
+it whether or not you give it an identity. That is enough for your own machine.
+
+**Ad-hoc is not enough for anyone else's.** Copy that build to another Mac and
+Gatekeeper refuses it, because it is not signed by a certificate Apple can trace
+and it has not been notarised. Both require a **Developer ID Application**
+certificate, which requires a paid Apple Developer Program membership.
+
+This project has no such membership, so there is nothing to put in Releases. If
+you have one, everything is wired and waiting:
+
+```bash
+SIGN_IDENTITY="Developer ID Application: Your Name (TEAMID)" ./scripts/bundle.sh
+ditto -c -k --keepParent "dist/ISO to PBP.app" ISO-to-PBP.zip
+xcrun notarytool submit ISO-to-PBP.zip --keychain-profile <profile> --wait
+xcrun stapler staple "dist/ISO to PBP.app"
+```
+
+`bundle.sh` applies the [entitlements](#entitlements) to the embedded CLI, signs
+inside out, and refuses to finish unless the signed binary actually runs.
+Notarisation and distribution after that are yours to deal with.
+
+If you were handed a build by someone else and macOS will not open it, that is
+this rule doing its job. Take it up with whoever gave it to you.
 
 ```bash
 swift test     # 106 tests, no bundle needed
