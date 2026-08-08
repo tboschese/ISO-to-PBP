@@ -42,8 +42,27 @@ self-contained, and the whole app is a 16 MB download.
 - **A per-item log**, tucked behind a disclosure
 - **English and Brazilian Portuguese**
 
-Accepts `.cue`, `.bin`, `.iso`, `.img`, and `.7z` / `.zip` / `.rar` / `.gz`
-archives.
+### Input formats
+
+Every one of these was fed to the bundled CLI and watched, rather than taken
+from a feature list.
+
+| Input | Status | Note |
+| --- | --- | --- |
+| `.cue` | Verified | The preferred form. Converted a 539 MB rip end to end |
+| `.bin` | Verified | Promoted to its cue sheet when one exists |
+| `.iso` | Accepted | Warns: 2048-byte sectors cannot carry CD-DA |
+| `.img` | Accepted | |
+| `.7z` | Verified | 286 MB archive converted end to end |
+| `.rar` | Verified | **Both RAR4 and RAR5**, each converted end to end |
+| `.zip` | Verified | Archive opened and its entry extracted |
+| `.gz` | Verified | Archive opened and its entry extracted |
+| `.pbp` | Refused | That is the output format; see [below](#a-pbp-input-is-refused) |
+
+RAR5 is worth calling out. It is the default since WinRAR 5 and therefore what
+most archives in the wild are, and the .NET library ecosystem has patchy support
+for it — so it was tested separately rather than assumed to follow from RAR4.
+Both produced a byte-identical PBP to converting the same disc from its cue.
 
 ## Building
 
