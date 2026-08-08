@@ -1,0 +1,528 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "Details": {
+      "comment": "Disclosure label revealing a job's log",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Details"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detalhes"
+          }
+        }
+      }
+    },
+    "Cancel this conversion": {
+      "comment": "Tooltip on a job's cancel button",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel this conversion"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelar esta conversão"
+          }
+        }
+      }
+    },
+    "Reveal in Finder": {
+      "comment": "Tooltip on the reveal button",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reveal in Finder"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar no Finder"
+          }
+        }
+      }
+    },
+    "Waiting": {
+      "comment": "Status of a job that has not started",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aguardando"
+          }
+        }
+      }
+    },
+    "Converting…": {
+      "comment": "Status of a running job with no phase yet",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Converting…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Convertendo…"
+          }
+        }
+      }
+    },
+    "Stopping…": {
+      "comment": "Status while the child process is being terminated",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopping…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interrompendo…"
+          }
+        }
+      }
+    },
+    "Done — %@": {
+      "comment": "Status of a finished job",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done — %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Concluído — %@"
+          }
+        }
+      }
+    },
+    "Cancelled": {
+      "comment": "Status of a cancelled job",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelled"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelado"
+          }
+        }
+      }
+    },
+    "Extracting %@": {
+      "comment": "Progress label while unpacking an archive",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extracting %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extraindo %@"
+          }
+        }
+      }
+    },
+    "Writing disc %lld": {
+      "comment": "Progress label while writing the PBP",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Writing disc %lld"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gravando disco %lld"
+          }
+        }
+      }
+    },
+    "Drop PS1 discs here": {
+      "comment": "Headline of the empty drop area",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drop PS1 discs here"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arraste discos de PS1 aqui"
+          }
+        }
+      }
+    },
+    "CUE, BIN, ISO, IMG, or 7z, zip, rar and gz archives. Folders are scanned.": {
+      "comment": "Subtitle listing accepted input formats",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CUE, BIN, ISO, IMG, or 7z, zip, rar and gz archives. Folders are scanned."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CUE, BIN, ISO, IMG ou arquivos 7z, zip, rar e gz. Pastas são varridas."
+          }
+        }
+      }
+    },
+    "Compression": {
+      "comment": "Label for the compression level control",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compression"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compressão"
+          }
+        }
+      }
+    },
+    "0 is fastest and largest, 9 is slowest and smallest": {
+      "comment": "Tooltip explaining the compression range",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "0 is fastest and largest, 9 is slowest and smallest"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "0 é o mais rápido e maior; 9 é o mais lento e menor"
+          }
+        }
+      }
+    },
+    "Save to": {
+      "comment": "Label for the output folder control",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save to"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salvar em"
+          }
+        }
+      }
+    },
+    "Save beside each input file again": {
+      "comment": "Tooltip on the button restoring the default output folder",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save beside each input file again"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voltar a salvar junto de cada arquivo de entrada"
+          }
+        }
+      }
+    },
+    "Same folder as the input": {
+      "comment": "Default output destination",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Same folder as the input"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesma pasta do arquivo"
+          }
+        }
+      }
+    },
+    "Choose": {
+      "comment": "Confirm button of the output folder picker",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolher"
+          }
+        }
+      }
+    },
+    "Add": {
+      "comment": "Confirm button of the import panel",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicionar"
+          }
+        }
+      }
+    },
+    "Cancel All": {
+      "comment": "Toolbar button stopping every queued conversion",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel All"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelar tudo"
+          }
+        }
+      }
+    },
+    "Clear Finished": {
+      "comment": "Toolbar button removing completed rows",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear Finished"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limpar concluídos"
+          }
+        }
+      }
+    },
+    "Add Discs…": {
+      "comment": "File menu item opening the import panel",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Discs…"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicionar discos…"
+          }
+        }
+      }
+    },
+    "Cancel All Conversions": {
+      "comment": "Menu item stopping every queued conversion",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel All Conversions"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelar todas as conversões"
+          }
+        }
+      }
+    },
+    "This app cannot run conversions": {
+      "comment": "Headline when the bundled CLI is unusable",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This app cannot run conversions"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este app não consegue executar conversões"
+          }
+        }
+      }
+    },
+    "The psxpackager tool is missing from this app. Looked in: %@": {
+      "comment": "Shown when the bundled CLI cannot be found at launch",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The psxpackager tool is missing from this app. Looked in: %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A ferramenta psxpackager não está neste app. Procurei em: %@"
+          }
+        }
+      }
+    },
+    "The psxpackager tool is incomplete: its Resources folder is missing from %@.": {
+      "comment": "Shown when the CLI's sibling Resources folder is absent",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The psxpackager tool is incomplete: its Resources folder is missing from %@."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A ferramenta psxpackager está incompleta: falta a pasta Resources em %@."
+          }
+        }
+      }
+    },
+    "The psxpackager tool at %@ could not be made executable: %@": {
+      "comment": "Shown when the executable bit could not be restored",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The psxpackager tool at %@ could not be made executable: %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível tornar executável o psxpackager em %@: %@"
+          }
+        }
+      }
+    },
+    "%@ is already a PBP. This app converts discs into PBP, not back out of it.": {
+      "comment": "Explains why a .pbp input was refused",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is already a PBP. This app converts discs into PBP, not back out of it."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ já é um PBP. Este app converte discos para PBP, não o contrário."
+          }
+        }
+      }
+    },
+    "%1$@ is not a disc image (.%2$@).": {
+      "comment": "Explains why an unrecognised file was refused",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ is not a disc image (.%2$@)."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ não é uma imagem de disco (.%2$@)."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

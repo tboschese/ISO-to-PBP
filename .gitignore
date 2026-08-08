@@ -15,3 +15,5 @@ Sources/ISOToPBP/Resources/bin/
 *.img
 *.pbp
 !Tests/**/Fixtures/**
+.vendor/
+dist/

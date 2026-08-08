@@ -239,25 +239,36 @@ public struct ProgressParser: ProgressParsing {
             guard sawAnyOutput else {
                 return .failed(ConversionFailure(
                     kind: .launchBlocked,
-                    message: "psxpackager was killed by the system before it produced any output. "
-                           + "On Apple Silicon this normally means the binary is unsigned or its "
-                           + "signature is invalid."
+                    message: String(
+                        localized: "psxpackager was killed by the system before it produced any output. On Apple Silicon this normally means the binary is unsigned or its signature is invalid.",
+                        bundle: .module,
+                        comment: "Failure message for a silent SIGKILL"
+                    )
                 ))
             }
             return .failed(ConversionFailure(
                 kind: .unknown(exitCode: exitCode),
-                message: "psxpackager was terminated before it finished."
+                message: String(localized: "psxpackager was terminated before it finished.",
+                                bundle: .module,
+                                comment: "Failure message for an unexpected signal death")
             ))
         case 134, 139:
             return .failed(ConversionFailure(
                 kind: .crashed,
-                message: crashMessage ?? "psxpackager crashed without reporting a reason."
+                message: crashMessage ?? String(
+                    localized: "psxpackager crashed without reporting a reason.",
+                    bundle: .module,
+                    comment: "Failure message for a crash with no diagnostic"
+                )
             ))
         default:
             let reported = domainErrors.last ?? crashMessage
             guard let reported else {
                 return .failed(ConversionFailure(kind: .unknown(exitCode: exitCode),
-                                                 message: "psxpackager exited with code \(exitCode)."))
+                                                 message: String(
+                                                    localized: "psxpackager exited with code \(exitCode).",
+                                                    bundle: .module,
+                                                    comment: "Failure message for an unrecognised exit code")))
             }
             return .failed(ConversionFailure(kind: .invalidInput, message: reported))
         }

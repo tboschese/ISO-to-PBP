@@ -101,7 +101,10 @@ public actor ConversionQueue {
             case .succeeded where produced != nil: .succeeded(output: produced!)
             case .succeeded:
                 .failed(ConversionFailure(kind: .unknown(exitCode: 0),
-                                          message: "psxpackager reported success but wrote no file."))
+                                          message: String(
+                                            localized: "psxpackager reported success but wrote no file.",
+                                            bundle: .module,
+                                            comment: "Failure message when the CLI claims success with no output")))
             case .cancelled: .cancelled
             case .failed(let failure): .failed(failure)
             case nil: .cancelled

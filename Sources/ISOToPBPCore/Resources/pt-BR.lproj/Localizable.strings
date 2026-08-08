@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>No cue sheet found beside this BIN. Track layout is unknown, and any other tracks of the disc will not be included.</key>
+	<string>Nenhum cue sheet encontrado ao lado deste BIN. O layout das trilhas é desconhecido, e as demais trilhas do disco não serão incluídas.</string>
+	<key>Removed the incomplete file at %@</key>
+	<string>Arquivo incompleto removido: %@</string>
+	<key>The cue sheet could not be read, so its BIN was matched by filename.</key>
+	<string>Não foi possível ler o cue sheet, então o BIN foi associado pelo nome do arquivo.</string>
+	<key>This is a 2048-byte/sector image, which cannot carry CD-DA. If the game uses Red Book audio tracks they will be missing.</key>
+	<string>Esta é uma imagem de 2048 bytes por setor, que não comporta CD-DA. Se o jogo usa trilhas de áudio Red Book, elas ficarão de fora.</string>
+	<key>Title: %@</key>
+	<string>Título: %@</string>
+	<key>Using the cue sheet instead of %lld BIN file(s). The cue describes the track layout, and multi-bin discs are only merged when it is used.</key>
+	<string>Usando o cue sheet no lugar de %lld arquivo(s) BIN. O cue descreve o layout das trilhas, e discos multi-bin só são unidos quando ele é usado.</string>
+	<key>psxpackager crashed without reporting a reason.</key>
+	<string>O psxpackager travou sem informar o motivo.</string>
+	<key>psxpackager exited with code %lld.</key>
+	<string>O psxpackager saiu com o código %lld.</string>
+	<key>psxpackager reported success but wrote no file.</key>
+	<string>O psxpackager relatou sucesso, mas não gravou nenhum arquivo.</string>
+	<key>psxpackager was killed by the system before it produced any output. On Apple Silicon this normally means the binary is unsigned or its signature is invalid.</key>
+	<string>O psxpackager foi encerrado pelo sistema antes de produzir qualquer saída. Em Apple Silicon isso normalmente significa que o binário não está assinado ou tem assinatura inválida.</string>
+	<key>psxpackager was terminated before it finished.</key>
+	<string>O psxpackager foi encerrado antes de terminar.</string>
+</dict>
+</plist>

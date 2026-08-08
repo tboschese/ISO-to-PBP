@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%1$@ is not a disc image (.%2$@).</key>
+	<string>%1$@ não é uma imagem de disco (.%2$@).</string>
+	<key>%@ is already a PBP. This app converts discs into PBP, not back out of it.</key>
+	<string>%@ já é um PBP. Este app converte discos para PBP, não o contrário.</string>
+	<key>0 is fastest and largest, 9 is slowest and smallest</key>
+	<string>0 é o mais rápido e maior; 9 é o mais lento e menor</string>
+	<key>Add</key>
+	<string>Adicionar</string>
+	<key>Add Discs…</key>
+	<string>Adicionar discos…</string>
+	<key>CUE, BIN, ISO, IMG, or 7z, zip, rar and gz archives. Folders are scanned.</key>
+	<string>CUE, BIN, ISO, IMG ou arquivos 7z, zip, rar e gz. Pastas são varridas.</string>
+	<key>Cancel All</key>
+	<string>Cancelar tudo</string>
+	<key>Cancel All Conversions</key>
+	<string>Cancelar todas as conversões</string>
+	<key>Cancel this conversion</key>
+	<string>Cancelar esta conversão</string>
+	<key>Cancelled</key>
+	<string>Cancelado</string>
+	<key>Choose</key>
+	<string>Escolher</string>
+	<key>Clear Finished</key>
+	<string>Limpar concluídos</string>
+	<key>Compression</key>
+	<string>Compressão</string>
+	<key>Converting…</key>
+	<string>Convertendo…</string>
+	<key>Details</key>
+	<string>Detalhes</string>
+	<key>Done — %@</key>
+	<string>Concluído — %@</string>
+	<key>Drop PS1 discs here</key>
+	<string>Arraste discos de PS1 aqui</string>
+	<key>Extracting %@</key>
+	<string>Extraindo %@</string>
+	<key>Reveal in Finder</key>
+	<string>Mostrar no Finder</string>
+	<key>Same folder as the input</key>
+	<string>Mesma pasta do arquivo</string>
+	<key>Save beside each input file again</key>
+	<string>Voltar a salvar junto de cada arquivo de entrada</string>
+	<key>Save to</key>
+	<string>Salvar em</string>
+	<key>Stopping…</key>
+	<string>Interrompendo…</string>
+	<key>The psxpackager tool at %@ could not be made executable: %@</key>
+	<string>Não foi possível tornar executável o psxpackager em %@: %@</string>
+	<key>The psxpackager tool is incomplete: its Resources folder is missing from %@.</key>
+	<string>A ferramenta psxpackager está incompleta: falta a pasta Resources em %@.</string>
+	<key>The psxpackager tool is missing from this app. Looked in: %@</key>
+	<string>A ferramenta psxpackager não está neste app. Procurei em: %@</string>
+	<key>This app cannot run conversions</key>
+	<string>Este app não consegue executar conversões</string>
+	<key>Waiting</key>
+	<string>Aguardando</string>
+	<key>Writing disc %lld</key>
+	<string>Gravando disco %lld</string>
+</dict>
+</plist>

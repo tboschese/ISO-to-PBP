@@ -119,7 +119,9 @@ public struct PSXPackagerRunner: Converting {
         // Finder, so it must not survive. Only remove what this run actually
         // wrote — a pre-existing file we never touched stays.
         let removed = await Self.discardPartialOutput(output, against: previous, wasCancelled: cancelled)
-        emit(removed.map { [.info("Removed the incomplete file at \($0.lastPathComponent)")] } ?? [])
+        emit(removed.map { [.info(String(localized: "Removed the incomplete file at \($0.lastPathComponent)",
+                                         bundle: .module,
+                                         comment: "Logged after deleting a partial PBP"))] } ?? [])
         continuation.yield(.finished(outcome, output: nil))
     }
 

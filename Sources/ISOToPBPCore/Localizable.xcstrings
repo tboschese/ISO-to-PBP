@@ -1,0 +1,204 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "This is a 2048-byte/sector image, which cannot carry CD-DA. If the game uses Red Book audio tracks they will be missing.": {
+      "comment": "Logged when an .iso is queued",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is a 2048-byte/sector image, which cannot carry CD-DA. If the game uses Red Book audio tracks they will be missing."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esta é uma imagem de 2048 bytes por setor, que não comporta CD-DA. Se o jogo usa trilhas de áudio Red Book, elas ficarão de fora."
+          }
+        }
+      }
+    },
+    "Using the cue sheet instead of %lld BIN file(s). The cue describes the track layout, and multi-bin discs are only merged when it is used.": {
+      "comment": "Logged when a cue was queued in place of the bin files it references",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Using the cue sheet instead of %lld BIN file(s). The cue describes the track layout, and multi-bin discs are only merged when it is used."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usando o cue sheet no lugar de %lld arquivo(s) BIN. O cue descreve o layout das trilhas, e discos multi-bin só são unidos quando ele é usado."
+          }
+        }
+      }
+    },
+    "No cue sheet found beside this BIN. Track layout is unknown, and any other tracks of the disc will not be included.": {
+      "comment": "Logged when a lone .bin is queued",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No cue sheet found beside this BIN. Track layout is unknown, and any other tracks of the disc will not be included."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nenhum cue sheet encontrado ao lado deste BIN. O layout das trilhas é desconhecido, e as demais trilhas do disco não serão incluídas."
+          }
+        }
+      }
+    },
+    "The cue sheet could not be read, so its BIN was matched by filename.": {
+      "comment": "Logged when a cue exists but its contents could not be parsed",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The cue sheet could not be read, so its BIN was matched by filename."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível ler o cue sheet, então o BIN foi associado pelo nome do arquivo."
+          }
+        }
+      }
+    },
+    "Removed the incomplete file at %@": {
+      "comment": "Logged after deleting a partial PBP",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removed the incomplete file at %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arquivo incompleto removido: %@"
+          }
+        }
+      }
+    },
+    "Title: %@": {
+      "comment": "Logged when the CLI recognises the disc",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Title: %@"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Título: %@"
+          }
+        }
+      }
+    },
+    "psxpackager was killed by the system before it produced any output. On Apple Silicon this normally means the binary is unsigned or its signature is invalid.": {
+      "comment": "Failure message for a silent SIGKILL",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "psxpackager was killed by the system before it produced any output. On Apple Silicon this normally means the binary is unsigned or its signature is invalid."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O psxpackager foi encerrado pelo sistema antes de produzir qualquer saída. Em Apple Silicon isso normalmente significa que o binário não está assinado ou tem assinatura inválida."
+          }
+        }
+      }
+    },
+    "psxpackager was terminated before it finished.": {
+      "comment": "Failure message for an unexpected signal death",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "psxpackager was terminated before it finished."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O psxpackager foi encerrado antes de terminar."
+          }
+        }
+      }
+    },
+    "psxpackager crashed without reporting a reason.": {
+      "comment": "Failure message for a crash with no diagnostic",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "psxpackager crashed without reporting a reason."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O psxpackager travou sem informar o motivo."
+          }
+        }
+      }
+    },
+    "psxpackager exited with code %lld.": {
+      "comment": "Failure message for an unrecognised exit code",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "psxpackager exited with code %lld."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O psxpackager saiu com o código %lld."
+          }
+        }
+      }
+    },
+    "psxpackager reported success but wrote no file.": {
+      "comment": "Failure message when the CLI claims success with no output",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "psxpackager reported success but wrote no file."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O psxpackager relatou sucesso, mas não gravou nenhum arquivo."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

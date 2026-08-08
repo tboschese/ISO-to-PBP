@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>No cue sheet found beside this BIN. Track layout is unknown, and any other tracks of the disc will not be included.</key>
+	<string>No cue sheet found beside this BIN. Track layout is unknown, and any other tracks of the disc will not be included.</string>
+	<key>Removed the incomplete file at %@</key>
+	<string>Removed the incomplete file at %@</string>
+	<key>The cue sheet could not be read, so its BIN was matched by filename.</key>
+	<string>The cue sheet could not be read, so its BIN was matched by filename.</string>
+	<key>This is a 2048-byte/sector image, which cannot carry CD-DA. If the game uses Red Book audio tracks they will be missing.</key>
+	<string>This is a 2048-byte/sector image, which cannot carry CD-DA. If the game uses Red Book audio tracks they will be missing.</string>
+	<key>Title: %@</key>
+	<string>Title: %@</string>
+	<key>Using the cue sheet instead of %lld BIN file(s). The cue describes the track layout, and multi-bin discs are only merged when it is used.</key>
+	<string>Using the cue sheet instead of %lld BIN file(s). The cue describes the track layout, and multi-bin discs are only merged when it is used.</string>
+	<key>psxpackager crashed without reporting a reason.</key>
+	<string>psxpackager crashed without reporting a reason.</string>
+	<key>psxpackager exited with code %lld.</key>
+	<string>psxpackager exited with code %lld.</string>
+	<key>psxpackager reported success but wrote no file.</key>
+	<string>psxpackager reported success but wrote no file.</string>
+	<key>psxpackager was killed by the system before it produced any output. On Apple Silicon this normally means the binary is unsigned or its signature is invalid.</key>
+	<string>psxpackager was killed by the system before it produced any output. On Apple Silicon this normally means the binary is unsigned or its signature is invalid.</string>
+	<key>psxpackager was terminated before it finished.</key>
+	<string>psxpackager was terminated before it finished.</string>
+</dict>
+</plist>

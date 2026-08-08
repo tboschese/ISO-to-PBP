@@ -39,7 +39,10 @@ public final class ConversionJob: Identifiable {
             fraction = amount
         case .title(let value):
             title = value
-            log.append(LogEntry(level: .info, message: "Title: \(value)"))
+            log.append(LogEntry(level: .info,
+                                message: String(localized: "Title: \(value)",
+                                                bundle: .module,
+                                                comment: "Logged when the CLI recognises the disc")))
         case .info(let message):
             log.append(LogEntry(level: .info, message: message))
         case .warning(let message):
@@ -72,16 +75,21 @@ extension InputWarning {
     public var explanation: String {
         switch self {
         case .isoMayLoseAudioTracks:
-            "This is a 2048-byte/sector image, which cannot carry CD-DA. "
-            + "If the game uses Red Book audio tracks they will be missing."
+            String(localized: "This is a 2048-byte/sector image, which cannot carry CD-DA. If the game uses Red Book audio tracks they will be missing.",
+                   bundle: .module,
+                   comment: "Logged when an .iso is queued")
         case .supersededBins(let count):
-            "Using the cue sheet instead of \(count) .bin file\(count == 1 ? "" : "s"). "
-            + "The cue describes the track layout, and multi-bin discs are only merged when it is used."
+            String(localized: "Using the cue sheet instead of \(count) BIN file(s). The cue describes the track layout, and multi-bin discs are only merged when it is used.",
+                   bundle: .module,
+                   comment: "Logged when a cue was queued in place of the bin files it references")
         case .binWithoutCue:
-            "No cue sheet found beside this .bin. Track layout is unknown, "
-            + "and any other tracks of the disc will not be included."
+            String(localized: "No cue sheet found beside this BIN. Track layout is unknown, and any other tracks of the disc will not be included.",
+                   bundle: .module,
+                   comment: "Logged when a lone .bin is queued")
         case .cueUnreadable:
-            "The cue sheet could not be read, so its .bin was matched by filename."
+            String(localized: "The cue sheet could not be read, so its BIN was matched by filename.",
+                   bundle: .module,
+                   comment: "Logged when a cue exists but its contents could not be parsed")
         }
     }
 }
