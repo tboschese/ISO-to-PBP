@@ -134,7 +134,7 @@ public struct ProgressParser: ProgressParsing {
     ///
     /// `requireCompleteProgress` guards lines that are still mid-write. A pipe
     /// chunk can end anywhere, including halfway through the filename, and a
-    /// truncated `Decompressing file .../Alundra - Defini` is indistinguishable
+    /// truncated `Decompressing file .../Example Ga` is indistinguishable
     /// from a real phase. A trailing `N%` is the only self-terminating part of
     /// the line, so on an unterminated line it is the only thing worth trusting.
     private mutating func progressEvents(

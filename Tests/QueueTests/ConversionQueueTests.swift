@@ -103,7 +103,7 @@ struct ConversionQueueTests {
     func eventsApplied() async throws {
         let store = await QueueStore()
         let converter = FakeConverter(script: .init(events: [
-            .title("Alundra"),
+            .title("Example Game"),
             .phase(.writingDisc(1)),
             .progress(.writingDisc(1), fraction: 0.5),
             .warning("something to note"),
@@ -114,8 +114,8 @@ struct ConversionQueueTests {
         try await eventually("the job to finish") { store.jobs.first?.status.isActive == false }
 
         let job = try #require(await store.jobs.first)
-        #expect(await job.title == "Alundra")
-        #expect(await job.displayName == "Alundra")
+        #expect(await job.title == "Example Game")
+        #expect(await job.displayName == "Example Game")
         #expect(await job.log.contains { $0.level == .warning && $0.message == "something to note" })
         // Progress is cleared once the job is no longer active.
         #expect(await job.fraction == nil)

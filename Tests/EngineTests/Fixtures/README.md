@@ -4,9 +4,14 @@ Captured from the real binary, not hand-written. Do not reformat or "clean up"
 these files: the control characters are the whole point. Several contain
 backspace (0x08) runs and CR (0x0d) that `ProgressParser` must handle.
 
+The only edit made to them is anonymisation — the disc's title and the absolute
+paths were replaced with `Example Game (USA)` and `/Users/example/Games`. That
+changes line lengths but not structure: the backspace runs belong to the
+percentages, which are untouched.
+
 - Binary: `psxpackager-osx-arm64`, release tag `v1.6.3`, self-reports `1.6.2`
 - Host: macOS 26.5 / Apple Silicon (arm64)
-- Sample: `Alundra - Definitive Edition v4 (USA)` — 7z containing `.bin` + `.cue`
+- Sample: `Example Game (USA)` — 7z containing `.bin` + `.cue`
 - Flags: `-l 5 -x -v 4`
 
 | File | Case | Exit |

@@ -70,8 +70,8 @@ struct ProgressParserTests {
 
     @Test("the game title is extracted from its quotes")
     func title() {
-        let result = events(fromStdout: "[04:52:31]: Using Title 'Alundra - Definitive Edition v4 (USA)'\n")
-        #expect(result == [.title("Alundra - Definitive Edition v4 (USA)")])
+        let result = events(fromStdout: "[04:52:31]: Using Title 'Example Game (USA)'\n")
+        #expect(result == [.title("Example Game (USA)")])
     }
 
     @Test("the banner warning is classified as a warning")
@@ -92,7 +92,7 @@ struct ProgressParserTests {
     func realCueConversion() throws {
         let result = events(fromStdout: try Fixture.text("convert-cue-v4.stdout.raw"))
 
-        #expect(result.contains(.title("Alundra - Definitive Edition v4 (USA)")))
+        #expect(result.contains(.title("Example Game (USA)")))
         #expect(result.contains(.phase(.writingDisc(1))))
         #expect(result.contains(.progress(.writingDisc(1), fraction: 1.0)))
         #expect(result.contains(.finished(duration: "00h 00m 17s")))
@@ -105,8 +105,8 @@ struct ProgressParserTests {
 
         let phases = result.compactMap { if case .phase(let phase) = $0 { phase } else { nil } }
         #expect(phases == [
-            .decompressing(file: "Alundra - Definitive Edition v4 (USA)/Alundra - Definitive Edition v4 (USA).bin"),
-            .decompressing(file: "Alundra - Definitive Edition v4 (USA)/Alundra - Definitive Edition v4 (USA).cue"),
+            .decompressing(file: "Example Game (USA)/Example Game (USA).bin"),
+            .decompressing(file: "Example Game (USA)/Example Game (USA).cue"),
             .decompressing(file: "README.txt"),
             .decompressing(file: "World-Map.png"),
             .writingDisc(1),
@@ -150,7 +150,7 @@ struct ProgressParserTests {
     @Test("a .NET stack trace collapses to one readable sentence")
     func dotNetException() throws {
         let result = events(fromStderr: try Fixture.text("error-filenotfound.stderr.txt"))
-        #expect(result == [.failure("Could not find file '/private/tmp/claude-501/-Users-thiagoboschese-Documents-ISO-to-PBP/5258b392-3b7a-4a9d-8d97-208efbaafd81/scratchpad/nope.cue'.")])
+        #expect(result == [.failure("Could not find file '/Users/example/Games/nope.cue'.")])
     }
 
     @Test("a missing input resolves as a crash, not as invalid input")

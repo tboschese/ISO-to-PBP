@@ -1,5 +1,5 @@
-Unhandled exception. System.IO.FileNotFoundException: Could not find file '/private/tmp/claude-501/-Users-thiagoboschese-Documents-ISO-to-PBP/5258b392-3b7a-4a9d-8d97-208efbaafd81/scratchpad/nope.cue'.
-File name: '/private/tmp/claude-501/-Users-thiagoboschese-Documents-ISO-to-PBP/5258b392-3b7a-4a9d-8d97-208efbaafd81/scratchpad/nope.cue'
+Unhandled exception. System.IO.FileNotFoundException: Could not find file '/Users/example/Games/nope.cue'.
+File name: '/Users/example/Games/nope.cue'
    at System.IO.FileSystemInfo.ThrowNotFound(String )
    at System.IO.FileSystem.GetAttributes(String )
    at System.IO.File.GetAttributes(String )

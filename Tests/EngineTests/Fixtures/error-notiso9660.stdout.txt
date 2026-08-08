@@ -1,12 +1,12 @@
 PSXPackager v1.6.2 by RupertAvery
 
-Input : /private/tmp/claude-501/-Users-thiagoboschese-Documents-ISO-to-PBP/5258b392-3b7a-4a9d-8d97-208efbaafd81/scratchpad/junk.bin
-Output: /private/tmp/claude-501/-Users-thiagoboschese-Documents-ISO-to-PBP/5258b392-3b7a-4a9d-8d97-208efbaafd81/scratchpad/out
+Input : /Users/example/Games/junk.bin
+Output: /Users/example/Games/out
 Compression Level: 5
 WARNING: You have chosen to overwrite all files in the output directory!
 
 [04:56:50]: Processing started: 04:56:50
-[04:56:50]: Processing /private/tmp/claude-501/-Users-thiagoboschese-Documents-ISO-to-PBP/5258b392-3b7a-4a9d-8d97-208efbaafd81/scratchpad/junk.bin
+[04:56:50]: Processing /Users/example/Games/junk.bin
 [04:56:50]: 
 Volume is not ISO-9660
 [04:56:50]: Processing completed: 00h 00m 00s

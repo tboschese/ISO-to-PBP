@@ -117,22 +117,22 @@ struct InputResolverTests {
         #expect(result.inputs.first?.warnings.contains(.cueUnreadable) == true)
     }
 
-    @Test("the real Alundra cue sheet parses")
+    @Test("a real-world cue sheet parses")
     func realCueSheet() {
         let sheet = """
-        FILE "Alundra - Definitive Edition v4 (USA).bin" BINARY
+        FILE "Example Game (USA).bin" BINARY
           TRACK 01 MODE2/2352
             INDEX 01 00:00:00
         """
         let scanner = StubScanner(files: [
-            "/roms/Alundra - Definitive Edition v4 (USA).cue": sheet,
-            "/roms/Alundra - Definitive Edition v4 (USA).bin": "",
+            "/roms/Example Game (USA).cue": sheet,
+            "/roms/Example Game (USA).bin": "",
         ])
         let result = InputResolver(scanner: scanner).resolve([
-            url("/roms/Alundra - Definitive Edition v4 (USA).bin"),
+            url("/roms/Example Game (USA).bin"),
         ])
 
-        #expect(result.inputs.map(\.url) == [url("/roms/Alundra - Definitive Edition v4 (USA).cue")])
+        #expect(result.inputs.map(\.url) == [url("/roms/Example Game (USA).cue")])
     }
 
     // MARK: - Other formats

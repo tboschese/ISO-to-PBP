@@ -1,7 +1,7 @@
 PSXPackager v1.6.2 by RupertAvery
 
-Input : /private/tmp/claude-501/-Users-thiagoboschese-Documents-ISO-to-PBP/5258b392-3b7a-4a9d-8d97-208efbaafd81/scratchpad/nope.cue
-Output: /private/tmp/claude-501/-Users-thiagoboschese-Documents-ISO-to-PBP/5258b392-3b7a-4a9d-8d97-208efbaafd81/scratchpad/out
+Input : /Users/example/Games/nope.cue
+Output: /Users/example/Games/out
 Compression Level: 5
 WARNING: You have chosen to overwrite all files in the output directory!
 

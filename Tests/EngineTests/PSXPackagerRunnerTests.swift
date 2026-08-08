@@ -105,7 +105,7 @@ struct PSXPackagerRunnerTests {
     func expectedOutputNaming() {
         let output = URL(fileURLWithPath: "/out")
         let cases = [
-            "/roms/Alundra - Definitive Edition v4 (USA).7z": "Alundra - Definitive Edition v4 (USA).pbp",
+            "/roms/Example Game (USA).7z": "Example Game (USA).pbp",
             "/roms/game.cue": "game.pbp",
             "/roms/Final Fantasy VII - Disc 1.bin": "Final Fantasy VII - Disc 1.pbp",
             "/roms/v1.2.iso": "v1.2.pbp",
@@ -133,7 +133,7 @@ struct PSXPackagerRunnerTests {
 
         #expect(outcome == .succeeded)
         #expect(path?.lastPathComponent == "game.pbp")
-        #expect(events.contains(.title("Alundra - Definitive Edition v4 (USA)")))
+        #expect(events.contains(.title("Example Game (USA)")))
         #expect(events.contains(.progress(.writingDisc(1), fraction: 1.0)))
     }
 
@@ -167,7 +167,7 @@ struct PSXPackagerRunnerTests {
         // conclusion must be identical.
         #expect(phases(wholeEvents) == phases(shreddedEvents))
         #expect(shreddedEvents.contains(.finished(duration: "00h 02m 24s")))
-        #expect(shreddedEvents.contains(.title("Alundra - Definitive Edition v4 (USA)")))
+        #expect(shreddedEvents.contains(.title("Example Game (USA)")))
         #expect(shreddedEvents.count > wholeEvents.count, "expected finer-grained progress")
 
         // No phase may report a filename that is a truncation of another.
