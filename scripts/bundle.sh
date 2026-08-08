@@ -75,9 +75,23 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/bin"
 
 cp "$BUILD_DIR/ISOToPBP" "$APP/Contents/MacOS/ISOToPBP"
 
-# SwiftPM emits one resource bundle per target; both carry the .lproj files.
+# SwiftPM emits one resource bundle per target. The library target needs its
+# own, because its strings are looked up through Bundle.module.
 for bundle in "$BUILD_DIR"/*.bundle; do
     [ -e "$bundle" ] && cp -R "$bundle" "$APP/Contents/Resources/"
+done
+
+# The app target's strings are a different matter. SwiftUI's Text(_:comment:)
+# and String(localized:) resolve against Bundle.main — the .app itself — not
+# against the nested resource bundle SwiftPM puts them in. Left there, every
+# label silently falls back to its key, which is the English source text: the
+# app looks correct in English and never switches language at all.
+#
+# Copied from Sources rather than out of the built bundle because SwiftPM
+# lowercases the directory to pt-br.lproj on the way through.
+for lproj in "$ROOT"/Sources/ISOToPBP/Resources/*.lproj; do
+    [ -d "$lproj" ] || continue
+    cp -R "$lproj" "$APP/Contents/Resources/"
 done
 
 cp "$CLI_DIR/psxpackager" "$APP/Contents/Resources/bin/psxpackager"
@@ -193,6 +207,28 @@ if codesign -d --entitlements - --xml "$CLI" 2>/dev/null | grep -q "allow-jit"; 
 elif [ -n "$SIGN_IDENTITY" ]; then
     fail "psxpackager is missing com.apple.security.cs.allow-jit; .NET will not start"
 fi
+
+# Localization fails silently — the keys are the English text, so a broken
+# lookup looks exactly like a working English build. Prove a translation is
+# present and reachable where Bundle.main will look for it.
+for language in en pt-BR; do
+    strings_file="$APP/Contents/Resources/$language.lproj/Localizable.strings"
+    [ -f "$strings_file" ] || fail "no $language translations in Contents/Resources; \
+the UI would fall back to its keys"
+done
+
+TRANSLATED="$(plutil -extract "Compression" raw -o - \
+    "$APP/Contents/Resources/pt-BR.lproj/Localizable.strings" 2>/dev/null || true)"
+[ "$TRANSLATED" = "Compressão" ] \
+    || fail "pt-BR strings are present but not translated (got '$TRANSLATED')"
+
+# The library target's strings go the other way: they are looked up through
+# Bundle.module, so they must stay inside its nested resource bundle.
+CORE_STRINGS="$APP/Contents/Resources/ISOToPBP_ISOToPBPCore.bundle/pt-br.lproj/Localizable.strings"
+[ -f "$CORE_STRINGS" ] || CORE_STRINGS="$APP/Contents/Resources/ISOToPBP_ISOToPBPCore.bundle/pt-BR.lproj/Localizable.strings"
+[ -f "$CORE_STRINGS" ] || fail "the core resource bundle has no pt-BR strings"
+
+echo "  translations reachable: en, pt-BR (\"Compression\" -> \"$TRANSLATED\")"
 
 # The real check: does the embedded CLI actually run as signed?
 if "$CLI" --version >/dev/null 2>&1; then
