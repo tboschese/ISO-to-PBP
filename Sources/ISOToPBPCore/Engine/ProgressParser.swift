@@ -76,7 +76,7 @@ public struct ProgressParser: ProgressParsing {
             // A line still being animated only ever carries progress worth
             // reporting; everything else waits for the commit so it is not
             // reported twice, or half-written.
-            return progressEvents(from: line) ?? []
+            return progressEvents(from: line, requireCompleteProgress: true) ?? []
         case .commit(let line):
             return commitEvents(from: line)
         }
@@ -131,10 +131,20 @@ public struct ProgressParser: ProgressParsing {
 
     /// Returns nil when the line carries no phase at all, and an empty array
     /// when it carries a phase whose state has not changed since last time.
-    private mutating func progressEvents(from line: String) -> [ConversionEvent]? {
+    ///
+    /// `requireCompleteProgress` guards lines that are still mid-write. A pipe
+    /// chunk can end anywhere, including halfway through the filename, and a
+    /// truncated `Decompressing file .../Alundra - Defini` is indistinguishable
+    /// from a real phase. A trailing `N%` is the only self-terminating part of
+    /// the line, so on an unterminated line it is the only thing worth trusting.
+    private mutating func progressEvents(
+        from line: String,
+        requireCompleteProgress: Bool = false
+    ) -> [ConversionEvent]? {
         guard let payload = Self.stripTimestamp(line) else { return nil }
 
         let (body, fraction) = Self.splitProgressSuffix(payload)
+        if requireCompleteProgress && fraction == nil { return nil }
         guard let phase = Self.phase(from: body) else { return nil }
 
         var events: [ConversionEvent] = []
@@ -143,11 +153,20 @@ public struct ProgressParser: ProgressParsing {
             lastFraction = nil
             events.append(.phase(phase))
         }
-        if let fraction, fraction != lastFraction {
+        if let fraction, Self.advances(fraction, past: lastFraction) {
             lastFraction = fraction
             events.append(.progress(phase, fraction: fraction))
         }
         return events
+    }
+
+    /// Both phases the CLI reports climb monotonically, so a percentage that
+    /// goes backwards is a torn read — a chunk that ended between the digits of
+    /// `100%` briefly leaves `19%` behind the cursor. Holding the previous
+    /// value is honest; showing the tear is not.
+    private static func advances(_ fraction: Double, past previous: Double?) -> Bool {
+        guard let previous else { return true }
+        return fraction > previous
     }
 
     private static func phase(from body: String) -> Phase? {
