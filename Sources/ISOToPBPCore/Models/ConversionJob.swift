@@ -1,0 +1,87 @@
+import Foundation
+import Observation
+
+/// One queued conversion, and the single source of truth for its row in the UI.
+@MainActor
+@Observable
+public final class ConversionJob: Identifiable {
+    public let id = UUID()
+    public let input: ResolvedInput
+
+    public private(set) var status: JobStatus = .pending
+    /// The stage the CLI is in. Each stage runs its own 0–100%, and their
+    /// durations differ by an order of magnitude, so there is no honest way to
+    /// combine them into one number — the UI shows the stage and its own bar.
+    public private(set) var phase: Phase?
+    public private(set) var fraction: Double?
+    /// Read out of the CLI's own game database, when it recognises the disc.
+    public private(set) var title: String?
+    public private(set) var log: [LogEntry] = []
+
+    public var displayName: String {
+        title ?? input.url.deletingPathExtension().lastPathComponent
+    }
+
+    public init(input: ResolvedInput) {
+        self.input = input
+        for warning in input.warnings {
+            log.append(LogEntry(level: .warning, message: warning.explanation))
+        }
+    }
+
+    public func apply(_ event: ConversionEvent) {
+        switch event {
+        case .phase(let value):
+            phase = value
+            fraction = nil
+        case .progress(let value, let amount):
+            phase = value
+            fraction = amount
+        case .title(let value):
+            title = value
+            log.append(LogEntry(level: .info, message: "Title: \(value)"))
+        case .info(let message):
+            log.append(LogEntry(level: .info, message: message))
+        case .warning(let message):
+            log.append(LogEntry(level: .warning, message: message))
+        case .failure(let message):
+            log.append(LogEntry(level: .failure, message: message))
+        case .started, .finished:
+            break
+        }
+    }
+
+    public func transition(to newStatus: JobStatus) {
+        status = newStatus
+        if !newStatus.isActive {
+            phase = nil
+            fraction = nil
+        }
+        if case .failed(let failure) = newStatus {
+            log.append(LogEntry(level: .failure, message: failure.message))
+        }
+    }
+
+    public func note(_ message: String, level: LogEntry.Level = .info) {
+        log.append(LogEntry(level: level, message: message))
+    }
+}
+
+extension InputWarning {
+    /// Written for the log, where the user has asked for the detail.
+    public var explanation: String {
+        switch self {
+        case .isoMayLoseAudioTracks:
+            "This is a 2048-byte/sector image, which cannot carry CD-DA. "
+            + "If the game uses Red Book audio tracks they will be missing."
+        case .supersededBins(let count):
+            "Using the cue sheet instead of \(count) .bin file\(count == 1 ? "" : "s"). "
+            + "The cue describes the track layout, and multi-bin discs are only merged when it is used."
+        case .binWithoutCue:
+            "No cue sheet found beside this .bin. Track layout is unknown, "
+            + "and any other tracks of the disc will not be included."
+        case .cueUnreadable:
+            "The cue sheet could not be read, so its .bin was matched by filename."
+        }
+    }
+}

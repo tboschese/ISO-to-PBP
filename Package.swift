@@ -26,6 +26,11 @@ let package = Package(
             dependencies: ["ISOToPBPCore"],
             path: "Tests/InputTests"
         ),
+        .testTarget(
+            name: "QueueTests",
+            dependencies: ["ISOToPBPCore"],
+            path: "Tests/QueueTests"
+        ),
     ],
     swiftLanguageModes: [.v6]
 )
