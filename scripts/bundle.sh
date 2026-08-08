@@ -108,6 +108,29 @@ cat > "$APP/Contents/Info.plist" <<PLIST
     <key>CFBundleVersion</key><string>$VERSION</string>
     <key>LSMinimumSystemVersion</key><string>14.0</string>
     <key>NSHighResolutionCapable</key><true/>
+    <!-- Lets Finder's Open With, a drop on the Dock icon, and \`open -a\` reach
+         AppDelegate.application(_:open:). Viewer rather than Editor: the app
+         reads these and writes a .pbp elsewhere, it never edits them. -->
+    <key>CFBundleDocumentTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleTypeName</key><string>PlayStation 1 disc image</string>
+            <key>CFBundleTypeRole</key><string>Viewer</string>
+            <key>LSHandlerRank</key><string>Alternate</string>
+            <key>LSItemContentTypes</key>
+            <array>
+                <string>public.folder</string>
+                <string>public.data</string>
+            </array>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>cue</string><string>bin</string>
+                <string>iso</string><string>img</string>
+                <string>7z</string><string>zip</string>
+                <string>rar</string><string>gz</string>
+            </array>
+        </dict>
+    </array>
     <key>NSHumanReadableCopyright</key>
     <string>Bundles PSXPackager by RupertAvery, MIT licensed. Release $RELEASE_TAG.</string>
 </dict>
