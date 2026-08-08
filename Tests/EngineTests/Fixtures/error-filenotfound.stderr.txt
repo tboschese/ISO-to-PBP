@@ -1,0 +1,9 @@
+Unhandled exception. System.IO.FileNotFoundException: Could not find file '/private/tmp/claude-501/-Users-thiagoboschese-Documents-ISO-to-PBP/5258b392-3b7a-4a9d-8d97-208efbaafd81/scratchpad/nope.cue'.
+File name: '/private/tmp/claude-501/-Users-thiagoboschese-Documents-ISO-to-PBP/5258b392-3b7a-4a9d-8d97-208efbaafd81/scratchpad/nope.cue'
+   at System.IO.FileSystemInfo.ThrowNotFound(String )
+   at System.IO.FileSystem.GetAttributes(String )
+   at System.IO.File.GetAttributes(String )
+   at PSXPackager.Program.PathIsDirectory(String path)
+   at PSXPackager.Program.<>c__DisplayClass2_0.<Main>b__0(Options o)
+   at CommandLine.ParserResultExtensions.WithParsed[T](ParserResult`1 result, Action`1 action)
+   at PSXPackager.Program.Main(String[] args)

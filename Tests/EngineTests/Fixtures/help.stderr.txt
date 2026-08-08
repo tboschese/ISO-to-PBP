@@ -1,0 +1,50 @@
+psxpackager 1.6.2
+Copyright (C) 2026 RupertAvery
+
+  -i, --input          (Group: input) The input file or path to convert. The
+                       filename may contain wildcards.
+
+  -o, --output         The output path where the converted file(s) will be
+                       written.
+
+  -l, --level          (Default: 5) Set compression level 0-9, default 5.
+
+  -r, --recursive      Recurse subdirectories
+
+  -d, --discs          A comma-separated list of disc numbers to extract from a
+                       PBP.
+
+  -v, --verbosity      (Default: 3) Set level of output messages. 1 = Files,
+                       Errors and Warnings only, 2 = No Info-level messages, 3 =
+                       All messages (default), 4 = Include timestamps
+
+  -x                   If specified, overwrite a file if it exists, otherwise
+                       ask confirmation.
+
+  -s, --skip           If specified, will skip existing files.
+
+  -f, --format         (Default: %FILENAME%) Specify the filename format e.g.
+                       [%GAMEID%] [%MAINGAMEID%] %TITLE% (%REGION%) or
+                       %FILENAME%
+
+  -g, --log            If specified, log messages to a file.
+
+  --extract            If specified, extract resources using the path specified
+                       by resource-format. See README for more details.
+
+  --import             If specified, import resources using the path specified
+                       by resource-format. See README for more details.
+
+  --generate           If specified, create empty resources folder specified by
+                       resource-format. See README for more details.
+
+  --resource-format    The format to use with extract/import/generate. See
+                       README for more details.
+
+  --resource-root      The path where resource folders will be located. If not
+                       specified, the path will be the same as the input file
+
+  --help               Display this help screen.
+
+  --version            Display version information.
+

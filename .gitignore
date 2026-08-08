@@ -1,0 +1,17 @@
+.DS_Store
+.build/
+.swiftpm/
+build/
+dist/
+
+# Vendored PSXPackager — fetched by scripts/bundle.sh, pinned in PSXPACKAGER_VERSION
+Sources/ISOToPBP/Resources/bin/
+
+# Local disc images used for manual testing
+*.7z
+*.bin
+*.cue
+*.iso
+*.img
+*.pbp
+!Tests/**/Fixtures/**

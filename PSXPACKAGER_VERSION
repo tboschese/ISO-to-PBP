@@ -1,0 +1,13 @@
+# PSXPackager release pinned for this app.
+#
+# NOTE: the release tag and the binary's self-reported version disagree.
+# `psxpackager --version` prints "psxpackager 1.6.2" even in the v1.6.3 tarball.
+# Both are recorded so the conversion log is unambiguous.
+
+RELEASE_TAG=v1.6.3
+BINARY_REPORTED_VERSION=1.6.2
+RELEASE_DATE=2023-10-12
+ASSET_ARM64=psxpackager-osx-arm64.tar.gz
+ASSET_X64=psxpackager-osx-x64.tar.gz
+URL_ARM64=https://github.com/RupertAvery/PSXPackager/releases/download/v1.6.3/psxpackager-osx-arm64.tar.gz
+SHA256_ARM64=8cbb25c0492bde408141e62e6baaeb71cde10ae7b2061f93cf072ce526458f9c
